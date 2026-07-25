@@ -13,13 +13,16 @@
 本项目使用 [ai-working-ok](https://github.com/Mark7766/ai-working-ok) 三层记忆系统。**在执行任何任务之前，必须完成以下步骤：**
 
 ### Plan 阶段（强制，任务开始前）
-1. 读取 `AGENTS.md` — 本文件，项目工作方法论速查
+1. 读取 `AGENTS.md` — 本文件，项目方法论速查
 2. 读取 `.github/agent/system-prompt.md` — Agent 人格、角色切换、行为边界
-3. 读取 `.github/agent/workflows.md` — 场景工作流（调研/报告/方案/内容/复盘/分析）
+3. 读取 `.github/agent/workflows.md` — 场景工作流
 4. 读取 `.github/agent/work-standards.md` — 工作规范与输出标准
-5. 读取 `.github/agent/memory/project-memory.md` — 项目事实和约束
-6. 读取 `.github/agent/memory/decisions-log.md` — 历史决策记录
-7. 读取 `.github/agent/memory/task-history.md` — 近期任务上下文
+5. 读取 `.github/agent/coding-standards.md` — 编码规范（开发本框架时必读）
+6. 读取 `.github/agent/memory/project-memory.md` — 项目事实和约束
+7. 读取 `.github/agent/memory/decisions-log.md` — 历史决策记录（ADR）
+8. 读取 `.github/agent/memory/task-history.md` — 近期任务上下文
+
+> 📌 开发本框架（改模板/脚本/SKILL.md）时，同时遵循 work-standards.md（文档质量）和 coding-standards.md（代码质量）。
 
 ### Act 阶段（强制，任务结束后）
 1. 更新 `.github/agent/memory/task-history.md` — 记录本次任务摘要

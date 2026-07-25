@@ -1,0 +1,89 @@
+# ai-coding-ok: v4.1.0
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shell-check:
+    name: "🐚 Shell Check"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell scripts syntax
+        run: |
+          for f in scripts/*.sh; do
+            echo "Checking $f..."
+            bash -n "$f" && echo "  ✅ OK"
+          done
+
+      - name: Check shell scripts are executable
+        run: |
+          for f in scripts/*.sh; do
+            if [ -x "$f" ]; then
+              echo "  ✅ $f is executable"
+            else
+              echo "  ❌ $f is NOT executable"
+              exit 1
+            fi
+          done
+
+  template-check:
+    name: "📋 Template Check"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify templates have version markers
+        run: |
+          echo "Checking files for version markers..."
+          files_with_markers=$(grep -rl '<!-- ai-working-ok: v' templates/zh/ AGENTS.md SKILL.md || true)
+
+          # Check that key files have version markers
+          for f in AGENTS.md SKILL.md templates/zh/AGENTS.md; do
+            if echo "$files_with_markers" | grep -q "$f"; then
+              echo "  ✅ $f has version marker"
+            else
+              echo "  ❌ $f is missing version marker"
+              exit 1
+            fi
+          done
+
+      - name: Verify no leaked placeholders in root files
+        run: |
+          echo "Checking root files for leaked {{placeholders}}..."
+          # Only check root-level non-template files
+          leaked=$(grep -rl '{{' AGENTS.md .github/agent/ .github/copilot-instructions.md 2>/dev/null || true)
+          if [ -n "$leaked" ]; then
+            echo "❌ Files with leaked placeholders:"
+            echo "$leaked"
+            exit 1
+          else
+            echo "  ✅ No leaked placeholders in root files"
+          fi
+
+  verify-install:
+    name: "🔍 Verify Install"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run verify.sh on temp project
+        run: |
+          # Create temp directory and run install
+          TMP_PROJ=$(mktemp -d)
+          trap "rm -rf $TMP_PROJ" EXIT
+
+          bash scripts/install.sh "$TMP_PROJ" <<< "2"  # choose "only missing"
+
+          echo ""
+          echo "=== Running verify.sh ==="
+          bash scripts/verify.sh "$TMP_PROJ"

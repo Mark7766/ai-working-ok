@@ -1,17 +1,17 @@
 <!-- ai-working-ok: v1.0.0 -->
-# 📝 ai-working-ok — 决策日志 (WDR)
+# 📝 ai-working-ok — 技术决策日志 (ADR)
 
-> **用途**：记录 ai-working-ok 框架本身的关键决策，使决策可追溯、可理解。
-> 格式参考 ADR（Architecture Decision Records），适配知识工作场景后称为 WDR（Work Decision Records）。
+> **用途**：记录 ai-working-ok 框架本身的关键技术决策，使决策可追溯、可理解。
+> 格式参考 [Architecture Decision Records](https://adr.github.io/)。
 
 ---
 
-## WDR 模板
+## ADR 模板
 
 复制以下模板记录新决策：
 
 ```markdown
-### WDR-{编号}: {标题}
+### ADR-{编号}: {标题}
 
 - **日期**：YYYY-MM-DD
 - **状态**：✅ 已采纳 / ❌ 已废弃 / 🔄 已替代
@@ -41,7 +41,7 @@
 
 ## 决策记录
 
-### WDR-001: 从 ai-coding-ok 派生独立项目
+### ADR-001: 从 ai-coding-ok 派生独立项目
 
 - **日期**：2026-07-26
 - **状态**：✅ 已采纳
@@ -74,7 +74,7 @@
 
 ---
 
-### WDR-002: 平台优先级 — Codex Desktop 优先
+### ADR-002: 平台优先级 — Codex Desktop 优先
 
 - **日期**：2026-07-26
 - **状态**：✅ 已采纳
@@ -103,7 +103,7 @@
 
 ---
 
-### WDR-003: 工作场景流设计 — 7 种标准场景
+### ADR-003: 工作场景流设计 — 7 种标准场景
 
 - **日期**：2026-07-26
 - **状态**：✅ 已采纳
