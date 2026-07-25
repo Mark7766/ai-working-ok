@@ -42,32 +42,51 @@ Skill 激活后，会将一组精心设计的文件复制到目标项目中：
 
 **触发条件：**
 - 用户明确要求安装记忆系统（"install ai-working-ok"、"初始化 ai-working-ok"、"设置 AI 工作护栏" 等）
-- 用户发送了 ai-working-ok 的 GitHub URL（"安装 https://github.com/Mark7766/ai-working-ok" 等）
+- 用户发送了 ai-working-ok 的 GitHub URL（含仓库地址、release 页面、release 下载链接等）
 - 项目中尚不存在 `.github/agent/memory/` 目录
 
 **执行：**
-→ 如果用户提供了 GitHub URL，先执行**快速安装流程**（从 URL 获取模板）
+→ 如果用户提供了 GitHub URL，根据 URL 类型选择对应的**快速安装流程**
 → 否则执行下方的**标准安装流程**（步骤一至步骤八）
 
 ### 快速安装流程（用户发送 GitHub URL 时）
 
-当用户说"安装 https://github.com/Mark7766/ai-working-ok"或类似话术时：
+识别以下 URL 模式并自动执行安装：
 
-1. **获取模板**：从 URL 获取 ai-working-ok 仓库的 `templates/zh/` 内容
-   ```bash
-   git clone --depth 1 https://github.com/Mark7766/ai-working-ok.git /tmp/ai-working-ok
-   ```
-2. **复制模板**：将 `/tmp/ai-working-ok/templates/zh/` 的全部内容复制到当前项目根目录
-   ```bash
-   cp -rn /tmp/ai-working-ok/templates/zh/. <项目根目录>/
-   ```
+#### 模式 1：仓库 URL
+```
+安装 https://github.com/Mark7766/ai-working-ok
+```
+→ `git clone --depth 1` 获取整个仓库，使用 `templates/zh/`
+
+#### 模式 2：Release 页面 URL
+```
+安装 https://github.com/Mark7766/ai-working-ok/releases/tag/v1.0.0
+安装 https://github.com/Mark7766/ai-working-ok/releases/latest
+```
+→ 从 release tag 推断下载 URL，或使用 GitHub API 获取最新 release
+
+#### 模式 3：Release 下载 URL（最直接）
+```
+安装 https://github.com/Mark7766/ai-working-ok/releases/download/v1.0.0/ai-working-ok-v1.0.0.tar.gz
+```
+→ 直接下载 release tarball，无需 git
+
+#### 通用执行步骤
+
+1. **获取安装包**：
+   - 模式 1：`git clone --depth 1 https://github.com/Mark7766/ai-working-ok.git /tmp/ai-working-ok`
+   - 模式 2/3：`curl -sL <release-tarball-url> | tar xz -C /tmp/ai-working-ok`
+2. **复制模板**（模式 1 需指定 templates/zh/，模式 2/3 已在包根目录）：
+   - 模式 1：`cp -rn /tmp/ai-working-ok/templates/zh/. <项目根目录>/`
+   - 模式 2/3：`cp -rn /tmp/ai-working-ok/. <项目根目录>/`
 3. **询问项目方向**：
-   > "好的，ai-working-ok 已准备就绪！请一句话告诉我你要做什么项目？例如：'个人自媒体运营，包括内容规划和数据分析'"
+   > "好的，ai-working-ok <版本> 已准备就绪！请一句话告诉我你要做什么项目？例如：'个人自媒体运营，包括内容规划和数据分析'"
 4. 获得回答后，执行步骤六（推断并替换占位符）和步骤七（初始化记忆条目）
 5. 清理临时文件 `rm -rf /tmp/ai-working-ok`
 6. 执行步骤八（反馈安装结果）
 
-> 这实现了**一句话安装**：用户只需在 Codex Desktop 对话框中输入 `安装 https://github.com/Mark7766/ai-working-ok`，AI 自动完成全部安装和定制。
+> 🎯 用户只需在 Codex Desktop 对话框中粘贴一个链接，即可完成安装。推荐使用 release URL（模式 2/3），版本明确、下载更快。
 
 ---
 

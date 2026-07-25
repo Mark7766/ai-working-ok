@@ -8,22 +8,44 @@
 
 当用户执行以下操作时激活本 skill：
 - 说"安装 ai-working-ok"、"初始化项目记忆"、"设置 AI 工作护栏"
-- 发送 ai-working-ok 的 GitHub URL（如"安装 https://github.com/Mark7766/ai-working-ok"）
+- 发送 ai-working-ok 的 GitHub URL（仓库地址 / release 页面 / release 下载链接）
 - 说"升级 ai-working-ok"、"更新 ai-working-ok"
 - 项目已安装 ai-working-ok（`.github/agent/memory/` 存在）且用户进行工作任务
 
 ## 一句话快速安装
 
-如果用户发送了 `https://github.com/Mark7766/ai-working-ok` 链接：
+如果用户发送了 ai-working-ok 的链接，根据 URL 类型处理：
 
-1. Clone 仓库：`git clone --depth 1 https://github.com/Mark7766/ai-working-ok.git /tmp/ai-working-ok`
-2. 复制模板：`cp -rn /tmp/ai-working-ok/templates/zh/. .`
+### 模式 1：仓库 URL
+```
+安装 https://github.com/Mark7766/ai-working-ok
+```
+→ `git clone --depth 1`，使用 `templates/zh/`
+
+### 模式 2：Release 页面 URL（推荐）
+```
+安装 https://github.com/Mark7766/ai-working-ok/releases/tag/v1.0.0
+安装 https://github.com/Mark7766/ai-working-ok/releases/latest
+```
+→ 从 release 下载 tarball，版本明确
+
+### 模式 3：Release 下载 URL
+```
+安装 https://github.com/Mark7766/ai-working-ok/releases/download/v1.0.0/ai-working-ok-v1.0.0.tar.gz
+```
+→ 直接下载 release tarball
+
+### 通用步骤
+
+1. 获取安装包（clone 或 curl 下载）
+2. 复制模板到当前项目根目录
 3. 询问用户："好的，ai-working-ok 准备就绪！请一句话告诉我你要做什么项目？"
 4. 根据回答替换所有 `{{占位符}}`
 5. 初始化 task-history.md
-6. 清理：`rm -rf /tmp/ai-working-ok`
+6. 清理临时文件
 
-> 🎯 用户只需在 Codex Desktop 对话框输入：`安装 https://github.com/Mark7766/ai-working-ok`
+> 🎯 用户只需在 Codex Desktop 对话框粘贴一个链接：
+> `安装 https://github.com/Mark7766/ai-working-ok/releases/latest`
 
 ## PDCA 工作流
 

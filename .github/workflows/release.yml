@@ -1,0 +1,67 @@
+name: Release
+
+# 当推送 tag 时自动创建 GitHub Release 并附加安装包
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    name: "📦 Create Release"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package templates
+        run: |
+          chmod +x scripts/release.sh
+          bash scripts/release.sh "${{ github.ref_name }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "ai-working-ok ${{ github.ref_name }}"
+          body: |
+            ## 📦 ai-working-ok ${{ github.ref_name }}
+
+            ### 🚀 一句话安装
+
+            在 **Codex Desktop** 对话框中输入：
+
+            ```
+            安装 https://github.com/Mark7766/ai-working-ok/releases/download/${{ github.ref_name }}/ai-working-ok-${{ github.ref_name }}.tar.gz
+            ```
+
+            ### 📥 手动安装
+
+            ```bash
+            curl -L https://github.com/Mark7766/ai-working-ok/releases/download/${{ github.ref_name }}/ai-working-ok-${{ github.ref_name }}.tar.gz | tar xz -C /path/to/your/project
+            ```
+
+            ### 📋 安装内容
+
+            - `AGENTS.md` — 项目工作方法论 + PDCA 强制指令
+            - `.github/agent/` — Agent 规范 + 三层记忆系统
+            - `.codex/skills/ai-working-ok/` — Codex Skill 定义
+            - `.github/copilot-instructions.md` — Copilot 行为规则
+
+            ### 🔄 升级已有项目
+
+            在 AI 对话中输入：
+
+            ```
+            upgrade ai-working-ok
+            ```
+
+            ---
+            🤖 Generated with [Claude Code](https://claude.com/claude-code)
+          draft: false
+          prerelease: false
+          files: |
+            dist/ai-working-ok-${{ github.ref_name }}.tar.gz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

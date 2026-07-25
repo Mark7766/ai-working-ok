@@ -8,8 +8,37 @@
 
 当用户执行以下操作时激活本 skill：
 - 说"安装 ai-working-ok"、"初始化项目记忆"、"设置 AI 工作护栏"
+- 发送 ai-working-ok 的 GitHub URL（仓库地址 / release 页面 / release 下载链接）
 - 说"升级 ai-working-ok"、"更新 ai-working-ok"
 - 项目已安装 ai-working-ok（`.github/agent/memory/` 存在）且用户进行知识工作任务
+
+## 一句话快速安装
+
+如果用户发送了 ai-working-ok 的链接，根据 URL 类型处理：
+
+### 仓库 URL
+```
+安装 https://github.com/Mark7766/ai-working-ok
+```
+→ `git clone --depth 1`，使用 `templates/zh/`
+
+### Release URL（推荐）
+```
+安装 https://github.com/Mark7766/ai-working-ok/releases/tag/v1.0.0
+安装 https://github.com/Mark7766/ai-working-ok/releases/latest
+安装 https://github.com/Mark7766/ai-working-ok/releases/download/v1.0.0/ai-working-ok-v1.0.0.tar.gz
+```
+→ 下载 release tarball，版本明确，无需 git
+
+### 通用步骤
+1. 获取安装包（git clone 或 curl 下载 release tarball）
+2. 复制模板到当前项目根目录
+3. 询问用户："好的，ai-working-ok 准备就绪！请一句话告诉我你要做什么项目？"
+4. 根据回答替换所有 `{{占位符}}`
+5. 初始化 task-history.md
+6. 清理临时文件
+
+> 🎯 推荐用户使用 release URL：`安装 https://github.com/Mark7766/ai-working-ok/releases/latest`
 
 ## PDCA 工作流
 

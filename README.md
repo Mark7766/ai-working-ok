@@ -14,12 +14,24 @@
 打开 **Codex Desktop**，创建或打开你的工作项目，在对话框中输入：
 
 ```
-安装 https://github.com/Mark7766/ai-working-ok
+安装 https://github.com/Mark7766/ai-working-ok/releases/latest
 ```
 
-AI 会自动下载模板、问你项目方向、完成全部定制。30 秒搞定。
+AI 会自动下载安装包、问你项目方向、完成全部定制。30 秒搞定。
 
-> 也支持传统方式：`install ai-working-ok` 或运行 `bash scripts/install.sh`
+> 💡 **推荐使用 Release URL**——版本明确、下载更快、不依赖 git。
+>
+> 也支持这些方式：
+> - 仓库地址：`安装 https://github.com/Mark7766/ai-working-ok`
+> - 指定版本：`安装 https://github.com/Mark7766/ai-working-ok/releases/tag/v1.0.0`
+> - 传统方式：`install ai-working-ok` 或 `bash scripts/install.sh`
+
+### 📥 手动下载安装
+
+```bash
+# 下载最新 release 安装包并解压到你的项目
+curl -L https://github.com/Mark7766/ai-working-ok/releases/latest/download/ai-working-ok-latest.tar.gz | tar xz -C /path/to/your/project
+```
 
 ---
 
