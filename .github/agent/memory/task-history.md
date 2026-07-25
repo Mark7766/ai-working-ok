@@ -34,6 +34,17 @@
   - 后续需要补充 install.sh、verify.sh 自动化脚本
   - 文档（README.md、快速上手）待完善
 
+### [TASK-003] 首次发版 v1.0.0
+
+- **日期**：2026-07-26
+- **类型**：chore
+- **摘要**：创建并推送 v1.0.0 tag，触发 GitHub Actions 自动构建 release 安装包。验证 release.sh 打包流程正常（16KB tar.gz，含 templates/zh/ 全部内容）。
+- **变更文件**：.gitignore（新增 dist/ 忽略规则）
+- **注意事项**：
+  - v1.0.0 tag 已推送至 GitHub
+  - Release 安装包 URL：`https://github.com/Mark7766/ai-working-ok/releases/download/v1.0.0/ai-working-ok-v1.0.0.tar.gz`
+  - 用户安装：`安装 https://github.com/Mark7766/ai-working-ok/releases/tag/v1.0.0`
+
 ### [TASK-002] 增加 release 发布机制
 
 - **日期**：2026-07-26
