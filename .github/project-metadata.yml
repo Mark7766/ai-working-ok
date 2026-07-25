@@ -1,0 +1,48 @@
+# ai-working-ok 项目元数据
+
+# 项目基本信息
+project:
+  name: ai-working-ok
+  version: 1.0.0
+  type: ai-work-framework
+  description: AI 工作护栏 Skill 框架 —— 为知识工作项目提供三层记忆系统和 PDCA 工作流
+  language: zh-CN
+  license: MIT
+
+# 目标用户
+target_users:
+  - 知识工作者（运营/市场/教学/工程/财务等）
+  - 使用 Codex Desktop 的 AI for Work 用户
+  - 使用 Claude Cowork 的协作用户
+  - 需要项目记忆和 PDCA 工作流的任何行业人士
+
+# 平台支持
+platforms:
+  - name: Codex Desktop
+    priority: primary
+    entry: AGENTS.md + .codex/skills/ai-working-ok/
+  - name: Claude Cowork
+    priority: secondary
+    entry: AGENTS.md + CLAUDE.md
+  - name: Claude Code
+    priority: supported
+    entry: SKILL.md + CLAUDE.md
+  - name: GitHub Copilot
+    priority: supported
+    entry: .github/copilot-instructions.md
+
+# 工作场景
+work_scenarios:
+  - research      # 调研分析
+  - report        # 报告撰写
+  - plan          # 方案制定
+  - content       # 内容生产
+  - review        # 项目复盘
+  - analysis      # 数据分析
+  - bidding       # 工程投标
+
+# 技术栈
+tech_stack:
+  language: Markdown + Shell + Python 3
+  dependencies: none (stdlib only)
+  install_method: bash install.sh

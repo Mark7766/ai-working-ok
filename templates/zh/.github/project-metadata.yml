@@ -1,0 +1,23 @@
+# {{项目名称}} 项目元数据
+
+# 项目基本信息
+project:
+  name: {{项目名称}}
+  version: 1.0.0
+  type: {{项目类型}}
+  description: {{项目简述}}
+
+# 工作场景
+work_scenarios:
+{{#each 工作场景}}
+  - {{场景key}}: {{场景说明}}
+{{/each}}
+
+# 平台支持
+platforms:
+  - name: Codex Desktop
+    priority: primary
+    entry: AGENTS.md + .codex/skills/ai-working-ok/
+  - name: Claude Cowork
+    priority: supported
+    entry: AGENTS.md + CLAUDE.md
