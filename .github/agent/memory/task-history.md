@@ -33,3 +33,14 @@
   - templates/zh/ 中的占位符需要在安装时由 AI Agent 自动填充
   - 后续需要补充 install.sh、verify.sh 自动化脚本
   - 文档（README.md、快速上手）待完善
+
+### [TASK-002] 增加 release 发布机制
+
+- **日期**：2026-07-26
+- **类型**：feat
+- **摘要**：新增 release 打包脚本和 GitHub Actions 自动发布流程，支持用户通过 release URL 一句话安装。SKILL.md 快速安装流程支持 3 种 URL 模式（仓库地址 / release 页面 / release 下载链接）。
+- **变更文件**：scripts/release.sh, .github/workflows/release.yml, SKILL.md, .codex/skills/ai-working-ok/SKILL.md (×2), templates/zh/.codex/skills/ai-working-ok/SKILL.md, README.md
+- **注意事项**：
+  - 首次发版需手动推送 tag：`git tag v1.0.0 && git push origin v1.0.0`
+  - 之后每次推送 tag 会自动触发 GitHub Actions 构建 release
+  - Release 包仅包含 templates/zh/ 内容，不含 .claude/ 目录

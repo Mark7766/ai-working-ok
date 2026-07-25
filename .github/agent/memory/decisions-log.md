@@ -130,3 +130,39 @@
 > - workflows.md 定义 7 种场景的 Step-by-Step 流程
 > - 每种场景对应 prompt-templates.md 中的一个 Prompt 模板
 > - 用户可根据需要组合或自定义场景
+
+---
+
+### ADR-004: Release 分发机制 — tar.gz + GitHub Releases
+
+- **日期**：2026-07-26
+- **状态**：✅ 已采纳
+- **决策者**：Mark
+
+#### 背景
+> 用户需要一句话安装 ai-working-ok。原先只支持 `git clone` 方式，要求用户环境有 git，且下载整个仓库（含文档、脚本等非安装内容）。需要更轻量的分发方式。
+
+#### 方案对比
+
+| 方案 | 优点 | 缺点 |
+|------|------|------|
+| 仅 git clone | 实现简单，始终最新 | 依赖 git；下载整个仓库，体积大 |
+| tar.gz release 包 | 轻量（仅 templates/zh/），无 git 依赖；版本固定可追溯 | 需要构建和发布流程 |
+| npm / pip 包 | 生态成熟，版本管理完善 | 过度设计——对 Markdown 项目引入包管理器是重量级依赖 |
+
+#### 决策
+> 选择 **tar.gz release 包**，通过 GitHub Releases 分发。同时保留 git clone 方式作为备选。
+
+#### 理由
+> 1. 零依赖——tar.gz 是所有平台的通用格式，curl + tar 即可安装
+> 2. 轻量——仅打包 `templates/zh/`（~30 个 Markdown 文件），体积 < 50KB
+> 3. 版本固定——每个 release 对应一个不可变的 tar.gz，用户可锁定版本
+> 4. 自动发布——GitHub Actions 在推送 tag 时自动构建和发布
+> 5. 与 git clone 互补——开发者和 CI 场景仍可用 git clone
+
+#### 影响
+> - 新增 `scripts/release.sh` 打包脚本
+> - 新增 `.github/workflows/release.yml` 自动发布
+> - SKILL.md 安装流程支持 3 种 URL 模式
+> - 推荐用户使用 `/releases/latest` URL 安装
+> - 首次发版需手动推送 tag：`git tag v1.0.0 && git push origin v1.0.0`
